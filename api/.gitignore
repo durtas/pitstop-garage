@@ -53,3 +53,6 @@ phpunit.phar
 
 # fotos enviadas no backoffice (ficam só no servidor)
 /backend/web/uploads/
+
+# criado pelo composer install (codeception)
+/c3.php
