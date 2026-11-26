@@ -11,9 +11,16 @@ return [
         '@npm'   => '@vendor/npm-asset',
     ],
     'vendorPath' => dirname(dirname(__DIR__)) . '/vendor',
+    'timeZone' => 'Europe/Lisbon',
     'components' => [
         'cache' => [
             'class' => \yii\caching\FileCache::class,
+        ],
+        'formatter' => [
+            'locale' => 'pt-PT',
+            'currencyCode' => 'EUR',
+            'dateFormat' => 'dd/MM/yyyy',
+            'datetimeFormat' => 'dd/MM/yyyy HH:mm',
         ],
     ],
 ];

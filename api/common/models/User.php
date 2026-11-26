@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace common\models;
 
 use Yii;
-use yii\base\NotSupportedException;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 use yii\web\IdentityInterface;
@@ -24,6 +23,11 @@ use yii\web\IdentityInterface;
  * @property int $created_at
  * @property int $updated_at
  * @property string $password write-only password
+ * @property string|null $nome
+ * @property string|null $telefone
+ * @property string|null $nif
+ * @property int $admin
+ * @property string|null $access_token
  */
 class User extends ActiveRecord implements IdentityInterface
 {
@@ -70,9 +74,25 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * {@inheritdoc}
      */
-    public static function findIdentityByAccessToken($token, $type = null): never
+    public static function findIdentityByAccessToken($token, $type = null): User|null
     {
-        throw new NotSupportedException('"findIdentityByAccessToken" is not implemented.');
+        return static::findOne(['access_token' => $token, 'status' => self::STATUS_ACTIVE]);
+    }
+
+    public static function findByEmail(string $email): User|null
+    {
+        return static::findOne(['email' => $email, 'status' => self::STATUS_ACTIVE]);
+    }
+
+    // token usado pela app Android nos pedidos à API
+    public function generateAccessToken(): void
+    {
+        $this->access_token = Yii::$app->security->generateRandomString(64);
+    }
+
+    public function fields(): array
+    {
+        return ['id', 'nome', 'email', 'telefone', 'nif'];
     }
 
     /**
