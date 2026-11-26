@@ -9,17 +9,19 @@ use yii\bootstrap5\NavBar;
 use yii\helpers\Html;
 
 $items = [
+    ['label' => 'Peças', 'url' => ['/peca/index'], 'visible' => !Yii::$app->user->isGuest],
+    ['label' => 'Categorias', 'url' => ['/categoria/index'], 'visible' => !Yii::$app->user->isGuest],
+    ['label' => 'Carros', 'url' => ['/carro/index'], 'visible' => !Yii::$app->user->isGuest],
+    ['label' => 'Encomendas', 'url' => ['/encomenda/index'], 'visible' => !Yii::$app->user->isGuest],
+    ['label' => 'Avaliações', 'url' => ['/avaliacao/index'], 'visible' => !Yii::$app->user->isGuest],
+    ['label' => 'Clientes', 'url' => ['/cliente/index'], 'visible' => !Yii::$app->user->isGuest],
     [
-        'label' => 'Home',
-        'url' => ['/site/index'],
-    ],
-    [
-        'label' => 'Login',
+        'label' => 'Entrar',
         'url' => ['/site/login'],
         'visible' => Yii::$app->user->isGuest,
     ],
     [
-        'label' => 'Logout (' . Html::encode(Yii::$app->user->identity?->username) . ')',
+        'label' => 'Sair (' . Html::encode(Yii::$app->user->identity?->username) . ')',
         'url' => ['/site/logout'],
         'linkOptions' => [
             'data-method' => 'post',
@@ -49,7 +51,7 @@ $items = [
         [
             'id' => 'theme-toggle',
             'class' => 'btn btn-link nav-link fs-5',
-            'aria-label' => 'Switch to dark mode',
+            'aria-label' => 'Mudar para o modo escuro',
         ],
     ) ?>
     <?php NavBar::end() ?>
