@@ -1,0 +1,198 @@
+# Testes da API da PitStop Garage
+# Precisa da extensão "REST Client" do VS Code. Carrega em "Send Request" por cima de cada pedido.
+# Primeiro arranca o servidor: php yii serve 0.0.0.0:8080 --docroot=@backend/web
+# Faz o "Login" antes dos pedidos com token. O token fica guardado e os seguintes usam-no.
+
+@servidor = http://localhost:8080/api
+@token = {{login.response.body.$.token}}
+
+### Testar se o servidor responde
+GET {{servidor}}/ping
+
+### Login do João (guarda o token)
+# @name login
+POST {{servidor}}/login
+Content-Type: application/json
+
+{
+  "email": "joao.silva@exemplo.pt",
+  "password": "12345678"
+}
+
+### Login com a password errada (401)
+POST {{servidor}}/login
+Content-Type: application/json
+
+{
+  "email": "joao.silva@exemplo.pt",
+  "password": "errada"
+}
+
+### Registo com erros (422 com a lista dos erros)
+POST {{servidor}}/registo
+Content-Type: application/json
+
+{
+  "nome": "",
+  "email": "joao.silva@exemplo.pt",
+  "password": "123",
+  "nif": "12"
+}
+
+### Registo de uma conta nova (muda o email se já existir)
+POST {{servidor}}/registo
+Content-Type: application/json
+
+{
+  "nome": "Cliente Novo",
+  "email": "cliente.novo@exemplo.pt",
+  "password": "12345678",
+  "telefone": "912000000",
+  "nif": "123123123"
+}
+
+
+######## CATÁLOGO (não precisa de login)
+
+### Categorias
+GET {{servidor}}/categorias
+
+### Carros
+GET {{servidor}}/carros
+
+### Um carro (o id que a app guarda nas SharedPreferences)
+GET {{servidor}}/carros/1
+
+### Todas as peças
+GET {{servidor}}/pecas
+
+### Peças de travões que servem no Renault Clio IV
+GET {{servidor}}/pecas?carro_id=1&categoria_id=1
+
+### Pesquisa por nome, referência ou marca
+GET {{servidor}}/pecas?pesquisa=filtro
+
+### Detalhe de uma peça com os carros compatíveis e as avaliações
+GET {{servidor}}/pecas/1?expand=carros,avaliacoes
+
+
+######## CARRINHO (precisa de login)
+
+### Ver o carrinho
+GET {{servidor}}/carrinho
+Authorization: Bearer {{token}}
+
+### Adicionar 2 pastilhas (se já lá estiverem, soma)
+# @name adicionar
+POST {{servidor}}/carrinho
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "peca_id": 1,
+  "quantidade": 2
+}
+
+### Mudar a quantidade da linha que acabou de ser adicionada
+PUT {{servidor}}/carrinho/{{adicionar.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "quantidade": 3
+}
+
+### Quantidade acima do stock (422)
+PUT {{servidor}}/carrinho/{{adicionar.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "quantidade": 999
+}
+
+### Tirar essa linha do carrinho
+DELETE {{servidor}}/carrinho/{{adicionar.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Esvaziar o carrinho
+DELETE {{servidor}}/carrinho
+Authorization: Bearer {{token}}
+
+### Sem token (401)
+GET {{servidor}}/carrinho
+
+
+######## ENCOMENDAS (precisa de login; antes, põe alguma coisa no carrinho)
+
+### Finalizar a encomenda com o que está no carrinho
+# @name encomendar
+POST {{servidor}}/encomendas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "morada": "Rua das Oficinas, 12",
+  "codigo_postal": "2400-000",
+  "localidade": "Leiria",
+  "pagamento": "mbway"
+}
+
+### As minhas encomendas
+GET {{servidor}}/encomendas
+Authorization: Bearer {{token}}
+
+### Detalhe da encomenda que acabou de ser feita (master/detail)
+GET {{servidor}}/encomendas/{{encomendar.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Cancelar essa encomenda (só se estiver pendente)
+POST {{servidor}}/encomendas/{{encomendar.response.body.$.id}}/cancelar
+Authorization: Bearer {{token}}
+
+### Tentar cancelar a 1041, que já foi entregue (422)
+POST {{servidor}}/encomendas/1041/cancelar
+Authorization: Bearer {{token}}
+
+
+######## AVALIAÇÕES
+
+### Avaliações de uma peça (não precisa de login)
+GET {{servidor}}/avaliacoes?peca_id=1
+
+### Avaliar uma peça
+# @name avaliar
+POST {{servidor}}/avaliacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "peca_id": 2,
+  "estrelas": 4,
+  "comentario": "Boas pastilhas."
+}
+
+### Alterar a avaliação
+PUT {{servidor}}/avaliacoes/{{avaliar.response.body.$.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "estrelas": 5,
+  "comentario": "Afinal são muito boas."
+}
+
+### Apagar a avaliação
+DELETE {{servidor}}/avaliacoes/{{avaliar.response.body.$.id}}
+Authorization: Bearer {{token}}
+
+### Tentar apagar a avaliação da Ana (403)
+DELETE {{servidor}}/avaliacoes/2
+Authorization: Bearer {{token}}
+
+
+######## SAIR
+
+### Logout (o token deixa de funcionar)
+POST {{servidor}}/logout
+Authorization: Bearer {{token}}
