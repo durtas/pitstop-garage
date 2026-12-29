@@ -19,4 +19,9 @@
     <string name="telefone_invalido">O telefone tem de ter 9 dígitos</string>
     <string name="nif_invalido">O NIF tem de ter 9 dígitos</string>
     <string name="registo_valido">Dados válidos</string>
+    <string name="servidor">Endereço do servidor</string>
+    <string name="servidor_ajuda">Exemplo: http://192.168.1.50:8080</string>
+    <string name="servidor_invalido">Endereço inválido (tem de começar por http://)</string>
+    <string name="guardar">Guardar</string>
+    <string name="servidor_guardado">Servidor guardado</string>
 </resources>

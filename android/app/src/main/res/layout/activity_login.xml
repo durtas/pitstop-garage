@@ -16,6 +16,7 @@
 
         <ImageButton
             android:id="@+id/btnConfiguracoes"
+            android:onClick="onClickConfiguracoes"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_gravity="end"

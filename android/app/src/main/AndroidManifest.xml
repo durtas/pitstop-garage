@@ -27,6 +27,12 @@
             android:label="@string/criar_conta"
             android:parentActivityName=".LoginActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ConfiguracoesActivity"
+            android:exported="false"
+            android:label="@string/configuracoes"
+            android:parentActivityName=".LoginActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
