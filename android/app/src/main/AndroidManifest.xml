@@ -21,6 +21,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".RegistoActivity"
+            android:exported="false"
+            android:label="@string/criar_conta"
+            android:parentActivityName=".LoginActivity"
+            android:theme="@style/Theme.PitStopGarage.WithActionBar"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
