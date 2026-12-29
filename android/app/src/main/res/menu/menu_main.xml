@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/navCatalogo"
+            android:icon="@drawable/ic_action_catalogo"
+            android:title="@string/catalogo" />
+        <item
+            android:id="@+id/navCarrinho"
+            android:icon="@drawable/ic_action_carrinho"
+            android:title="@string/carrinho" />
+        <item
+            android:id="@+id/navEncomendas"
+            android:icon="@drawable/ic_action_encomendas"
+            android:title="@string/encomendas" />
+    </group>
+
+    <item android:title="@string/conta">
+        <menu>
+            <item
+                android:id="@+id/navConfiguracoes"
+                android:icon="@drawable/ic_action_configuracoes"
+                android:title="@string/configuracoes" />
+            <item
+                android:id="@+id/navSair"
+                android:icon="@drawable/ic_action_sair"
+                android:title="@string/sair" />
+        </menu>
+    </item>
+</menu>
