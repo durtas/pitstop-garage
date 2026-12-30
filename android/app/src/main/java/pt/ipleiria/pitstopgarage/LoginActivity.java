@@ -54,6 +54,11 @@ public class LoginActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    public void onClickConfiguracoes(View view) {
+        Intent intent = new Intent(this, ConfiguracoesActivity.class);
+        startActivity(intent);
+    }
+
     private boolean isEmailValido(String email) {
         return Patterns.EMAIL_ADDRESS.matcher(email).matches();
     }
