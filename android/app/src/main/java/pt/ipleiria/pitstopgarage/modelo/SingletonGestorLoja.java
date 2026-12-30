@@ -5,6 +5,7 @@ import java.util.ArrayList;
 public class SingletonGestorLoja {
     private static SingletonGestorLoja instance = null;
     private ArrayList<Peca> pecas;
+    private ArrayList<LinhaCarrinho> carrinho;
 
     public static synchronized SingletonGestorLoja getInstance() {
         if (instance == null) {
@@ -15,6 +16,7 @@ public class SingletonGestorLoja {
 
     private SingletonGestorLoja() {
         pecas = new ArrayList<>();
+        carrinho = new ArrayList<>();
         gerarPecas();
     }
 
@@ -48,5 +50,36 @@ public class SingletonGestorLoja {
             }
         }
         return null;
+    }
+
+    public ArrayList<LinhaCarrinho> getCarrinho() {
+        return new ArrayList<>(carrinho);
+    }
+
+    public void adicionarAoCarrinho(Peca peca, int quantidade) {
+        for (LinhaCarrinho linha : carrinho) {
+            if (linha.getPeca().getId() == peca.getId()) {
+                linha.setQuantidade(Math.min(linha.getQuantidade() + quantidade, peca.getStock()));
+                return;
+            }
+        }
+        carrinho.add(new LinhaCarrinho(peca.getId(), peca, quantidade));
+    }
+
+    public void removerDoCarrinho(int idLinha) {
+        for (int i = 0; i < carrinho.size(); i++) {
+            if (carrinho.get(i).getId() == idLinha) {
+                carrinho.remove(i);
+                return;
+            }
+        }
+    }
+
+    public double getTotalCarrinho() {
+        double total = 0;
+        for (LinhaCarrinho linha : carrinho) {
+            total += linha.getSubtotal();
+        }
+        return total;
     }
 }
