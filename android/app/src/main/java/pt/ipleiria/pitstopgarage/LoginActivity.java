@@ -1,5 +1,6 @@
 package pt.ipleiria.pitstopgarage;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -46,6 +47,11 @@ public class LoginActivity extends AppCompatActivity {
         binding.tilPassword.setError(null);
 
         Toast.makeText(this, R.string.login_valido, Toast.LENGTH_SHORT).show();
+    }
+
+    public void onClickCriarConta(View view) {
+        Intent intent = new Intent(this, RegistoActivity.class);
+        startActivity(intent);
     }
 
     private boolean isEmailValido(String email) {

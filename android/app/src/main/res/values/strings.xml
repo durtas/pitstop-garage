@@ -11,4 +11,12 @@
     <string name="email_invalido">Email inválido</string>
     <string name="password_invalida">A password tem de ter pelo menos 8 caracteres</string>
     <string name="login_valido">Login válido</string>
+    <string name="nome">Nome</string>
+    <string name="telefone">Telefone (opcional)</string>
+    <string name="nif">NIF (opcional)</string>
+    <string name="registar">Registar</string>
+    <string name="nome_obrigatorio">Indica o teu nome</string>
+    <string name="telefone_invalido">O telefone tem de ter 9 dígitos</string>
+    <string name="nif_invalido">O NIF tem de ter 9 dígitos</string>
+    <string name="registo_valido">Dados válidos</string>
 </resources>
