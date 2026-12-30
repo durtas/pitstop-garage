@@ -31,7 +31,10 @@
             android:name=".ConfiguracoesActivity"
             android:exported="false"
             android:label="@string/configuracoes"
-            android:parentActivityName=".LoginActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".MenuMainActivity"
+            android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
 

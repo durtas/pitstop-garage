@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -46,7 +45,10 @@ public class LoginActivity extends AppCompatActivity {
         }
         binding.tilPassword.setError(null);
 
-        Toast.makeText(this, R.string.login_valido, Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, MenuMainActivity.class);
+        intent.putExtra(MenuMainActivity.EMAIL, email);
+        startActivity(intent);
+        finish();
     }
 
     public void onClickCriarConta(View view) {
