@@ -40,6 +40,11 @@
             android:name=".DetalhesPecaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".FinalizarEncomendaActivity"
+            android:exported="false"
+            android:label="@string/finalizar_encomenda"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

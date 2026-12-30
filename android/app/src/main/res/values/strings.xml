@@ -44,4 +44,18 @@
     <string name="cancelar">Cancelar</string>
     <string name="remover_peca">Remover peça</string>
     <string name="remover_peca_confirmar">Queres remover \"%s\" do carrinho?</string>
+    <string name="finalizar_encomenda">Finalizar encomenda</string>
+    <string name="morada">Morada</string>
+    <string name="codigo_postal">Código postal (ex.: 2400-000)</string>
+    <string name="localidade">Localidade</string>
+    <string name="pagamento">Pagamento</string>
+    <string name="mbway">MB WAY</string>
+    <string name="multibanco">Multibanco</string>
+    <string name="cobranca">Pagamento na entrega</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="portes">Portes</string>
+    <string name="confirmar_encomenda">Confirmar encomenda</string>
+    <string name="campo_obrigatorio">Campo obrigatório</string>
+    <string name="codigo_postal_invalido">O código postal tem de ser do tipo 2400-000</string>
+    <string name="encomenda_criada">Encomenda n.º %d criada</string>
 </resources>

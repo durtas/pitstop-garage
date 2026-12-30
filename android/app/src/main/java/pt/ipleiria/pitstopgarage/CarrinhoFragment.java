@@ -1,6 +1,7 @@
 package pt.ipleiria.pitstopgarage;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,8 +30,21 @@ public class CarrinhoFragment extends Fragment implements OnLinhaCarrinhoListene
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentCarrinhoBinding.inflate(inflater, container, false);
         binding.rvCarrinho.setLayoutManager(new LinearLayoutManager(requireContext()));
-        atualizarCarrinho();
+
+        binding.btnFinalizar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(requireContext(), FinalizarEncomendaActivity.class));
+            }
+        });
+
         return binding.getRoot();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        atualizarCarrinho();
     }
 
     private void atualizarCarrinho() {
