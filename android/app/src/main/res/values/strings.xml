@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">PitStop Garage</string>
+    <string name="slogan">Peças para o teu carro</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="lembrar_me">Lembrar-me</string>
+    <string name="entrar">Entrar</string>
+    <string name="sem_conta">Ainda não tens conta?</string>
+    <string name="criar_conta">Criar conta</string>
+    <string name="configuracoes">Configurações</string>
+    <string name="email_invalido">Email inválido</string>
+    <string name="password_invalida">A password tem de ter pelo menos 8 caracteres</string>
+    <string name="login_valido">Login válido</string>
 </resources>
