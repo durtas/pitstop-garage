@@ -13,6 +13,7 @@ import java.util.Locale;
 import pt.ipleiria.pitstopgarage.databinding.ItemListaPecaBinding;
 import pt.ipleiria.pitstopgarage.listeners.OnPecaClickListener;
 import pt.ipleiria.pitstopgarage.modelo.Peca;
+import pt.ipleiria.pitstopgarage.utils.Formato;
 
 public class ListaPecasAdaptador extends RecyclerView.Adapter<ListaPecasAdaptador.ItemViewHolder> {
     private ArrayList<Peca> listaPecas;
@@ -52,8 +53,7 @@ public class ListaPecasAdaptador extends RecyclerView.Adapter<ListaPecasAdaptado
         public void bind(Peca peca) {
             binding.tvNome.setText(peca.getNome());
             binding.tvMarca.setText(peca.getMarca() + " · " + peca.getReferencia());
-            binding.tvPreco.setText(String.format(Locale.forLanguageTag("pt-PT"), "%.2f €", peca.getPreco()));
-
+            binding.tvPreco.setText(Formato.preco(peca.getPreco()));
             binding.getRoot().setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
