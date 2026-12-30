@@ -30,6 +30,7 @@
     <string name="encomendas">As minhas encomendas</string>
     <string name="conta">Conta</string>
     <string name="sair">Sair</string>
+    <string name="foto_peca">Foto da peça</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
