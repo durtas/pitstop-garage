@@ -1,5 +1,6 @@
 package pt.ipleiria.pitstopgarage;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -34,6 +35,8 @@ public class CatalogoFragment extends Fragment implements OnPecaClickListener {
 
     @Override
     public void onPecaClick(Peca peca) {
-        Toast.makeText(requireContext(), peca.getNome(), Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(requireContext(), DetalhesPecaActivity.class);
+        intent.putExtra(DetalhesPecaActivity.ID_PECA, peca.getId());
+        startActivity(intent);
     }
 }
