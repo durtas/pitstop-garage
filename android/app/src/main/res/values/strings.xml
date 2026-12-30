@@ -58,4 +58,17 @@
     <string name="campo_obrigatorio">Campo obrigatório</string>
     <string name="codigo_postal_invalido">O código postal tem de ser do tipo 2400-000</string>
     <string name="encomenda_criada">Encomenda n.º %d criada</string>
+    <string name="encomenda_numero">Encomenda n.º %d</string>
+    <string name="sem_encomendas">Ainda não fizeste nenhuma encomenda</string>
+    <string name="estado_pendente">Pendente</string>
+    <string name="estado_paga">Paga</string>
+    <string name="estado_enviada">Enviada</string>
+    <string name="estado_entregue">Entregue</string>
+    <string name="estado_cancelada">Cancelada</string>
+    <string name="artigos">Artigos</string>
+    <string name="entrega">Entrega</string>
+    <string name="cancelar_encomenda">Cancelar encomenda</string>
+    <string name="cancelar_encomenda_confirmar">Queres cancelar a encomenda n.º %d?</string>
+    <string name="encomenda_cancelada">Encomenda cancelada</string>
+    <string name="voltar">Voltar</string>
 </resources>

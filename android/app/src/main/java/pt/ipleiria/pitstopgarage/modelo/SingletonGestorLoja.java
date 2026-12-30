@@ -2,6 +2,7 @@ package pt.ipleiria.pitstopgarage.modelo;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.Locale;
 
@@ -100,7 +101,25 @@ public class SingletonGestorLoja {
     }
 
     public ArrayList<Encomenda> getEncomendas() {
-        return new ArrayList<>(encomendas);
+        ArrayList<Encomenda> lista = new ArrayList<>(encomendas);
+        Collections.reverse(lista);
+        return lista;
+    }
+
+    public Encomenda getEncomenda(int id) {
+        for (Encomenda encomenda : encomendas) {
+            if (encomenda.getId() == id) {
+                return encomenda;
+            }
+        }
+        return null;
+    }
+
+    public void cancelarEncomenda(int id) {
+        Encomenda encomenda = getEncomenda(id);
+        if (encomenda != null && encomenda.getEstado().equals("pendente")) {
+            encomenda.setEstado("cancelada");
+        }
     }
 
     public Encomenda getUltimaEncomenda() {

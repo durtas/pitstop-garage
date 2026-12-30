@@ -45,6 +45,10 @@
             android:exported="false"
             android:label="@string/finalizar_encomenda"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DetalhesEncomendaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
