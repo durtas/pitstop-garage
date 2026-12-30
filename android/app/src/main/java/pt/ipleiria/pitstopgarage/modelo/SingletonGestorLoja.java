@@ -1,11 +1,17 @@
 package pt.ipleiria.pitstopgarage.modelo;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
 
 public class SingletonGestorLoja {
     private static SingletonGestorLoja instance = null;
     private ArrayList<Peca> pecas;
     private ArrayList<LinhaCarrinho> carrinho;
+    private ArrayList<Encomenda> encomendas;
+
+    public static final double PORTES = 4.90;
 
     public static synchronized SingletonGestorLoja getInstance() {
         if (instance == null) {
@@ -17,7 +23,9 @@ public class SingletonGestorLoja {
     private SingletonGestorLoja() {
         pecas = new ArrayList<>();
         carrinho = new ArrayList<>();
+        encomendas = new ArrayList<>();
         gerarPecas();
+        gerarEncomendas();
     }
 
     private void gerarPecas() {
@@ -81,5 +89,41 @@ public class SingletonGestorLoja {
             total += linha.getSubtotal();
         }
         return total;
+    }
+
+    private void gerarEncomendas() {
+        ArrayList<LinhaEncomenda> linhas = new ArrayList<>();
+        linhas.add(new LinhaEncomenda("Filtro de óleo", 2, 9.50));
+        linhas.add(new LinhaEncomenda("Óleo de motor 5W-30 (5 L)", 1, 42.90));
+        encomendas.add(new Encomenda(1041, "2026-10-20 15:40:00", "entregue", "Rua das Oficinas, 12",
+                "2400-000", "Leiria", "mbway", PORTES, 66.80, linhas));
+    }
+
+    public ArrayList<Encomenda> getEncomendas() {
+        return new ArrayList<>(encomendas);
+    }
+
+    public Encomenda getUltimaEncomenda() {
+        if (encomendas.isEmpty()) {
+            return null;
+        }
+        return encomendas.get(encomendas.size() - 1);
+    }
+
+    public Encomenda criarEncomenda(String morada, String codigoPostal, String localidade, String pagamento) {
+        ArrayList<LinhaEncomenda> linhas = new ArrayList<>();
+        for (LinhaCarrinho linha : carrinho) {
+            linhas.add(new LinhaEncomenda(linha.getPeca().getNome(), linha.getQuantidade(), linha.getPeca().getPreco()));
+        }
+
+        Encomenda ultima = getUltimaEncomenda();
+        int id = (ultima == null) ? 1 : ultima.getId() + 1;
+        String data = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date());
+
+        Encomenda encomenda = new Encomenda(id, data, "pendente", morada, codigoPostal, localidade,
+                pagamento, PORTES, getTotalCarrinho() + PORTES, linhas);
+        encomendas.add(encomenda);
+        carrinho.clear();
+        return encomenda;
     }
 }
